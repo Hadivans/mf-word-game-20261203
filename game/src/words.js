@@ -1,0 +1,110 @@
+// The word list behind Word Alchemy: every fusable pair is two ordinary words that join
+// into one real compound word. Each level draws its own pool, so later levels use longer,
+// trickier words. A pair is [first, second, fused]; the tray always holds whole pairs, so a
+// solution is always on the table. Decoys (level 3) pair with nothing on the tray.
+export const LEVELS = [
+  {
+    name: 'Level 1 · Warm-Up',
+    seconds: 120,
+    fusionsToAdvance: 5,
+    pairs: [
+      ['SUN', 'FLOWER', 'SUNFLOWER'],
+      ['RAIN', 'BOW', 'RAINBOW'],
+      ['FIRE', 'FLY', 'FIREFLY'],
+      ['MOON', 'LIGHT', 'MOONLIGHT'],
+      ['STAR', 'FISH', 'STARFISH'],
+      ['BUTTER', 'FLY', 'BUTTERFLY'],
+      ['SNOW', 'MAN', 'SNOWMAN'],
+      ['CUP', 'CAKE', 'CUPCAKE'],
+      ['BOOK', 'MARK', 'BOOKMARK'],
+      ['SEA', 'SHELL', 'SEASHELL'],
+      ['KEY', 'BOARD', 'KEYBOARD'],
+      ['TOOTH', 'BRUSH', 'TOOTHBRUSH'],
+      ['FOOT', 'BALL', 'FOOTBALL'],
+      ['HAND', 'SHAKE', 'HANDSHAKE'],
+      ['WATER', 'FALL', 'WATERFALL'],
+      ['LADY', 'BUG', 'LADYBUG'],
+      ['POP', 'CORN', 'POPCORN'],
+      ['PAN', 'CAKE', 'PANCAKE'],
+      ['JELLY', 'FISH', 'JELLYFISH'],
+      ['DRAGON', 'FLY', 'DRAGONFLY'],
+    ],
+    decoys: [],
+  },
+  {
+    name: 'Level 2 · Getting Hot',
+    seconds: 120,
+    fusionsToAdvance: 5,
+    pairs: [
+      ['THUNDER', 'STORM', 'THUNDERSTORM'],
+      ['LIGHT', 'HOUSE', 'LIGHTHOUSE'],
+      ['BLACK', 'BERRY', 'BLACKBERRY'],
+      ['STRAW', 'BERRY', 'STRAWBERRY'],
+      ['HONEY', 'MOON', 'HONEYMOON'],
+      ['GRAPE', 'FRUIT', 'GRAPEFRUIT'],
+      ['PINE', 'APPLE', 'PINEAPPLE'],
+      ['WATER', 'MELON', 'WATERMELON'],
+      ['SUN', 'SHINE', 'SUNSHINE'],
+      ['RAIN', 'DROP', 'RAINDROP'],
+      ['FIRE', 'WORK', 'FIREWORK'],
+      ['MOON', 'BEAM', 'MOONBEAM'],
+      ['STAR', 'LIGHT', 'STARLIGHT'],
+      ['SEA', 'SHORE', 'SEASHORE'],
+      ['TEA', 'CUP', 'TEACUP'],
+      ['NOTE', 'BOOK', 'NOTEBOOK'],
+      ['RAIN', 'COAT', 'RAINCOAT'],
+      ['SUN', 'SET', 'SUNSET'],
+      ['MOON', 'STONE', 'MOONSTONE'],
+      ['SEA', 'SICK', 'SEASICK'],
+    ],
+    decoys: [],
+  },
+  {
+    name: 'Level 3 · Master Alchemist',
+    seconds: 150,
+    fusionsToAdvance: 5,
+    pairs: [
+      ['KEY', 'HOLE', 'KEYHOLE'],
+      ['DOOR', 'STEP', 'DOORSTEP'],
+      ['FOOT', 'PRINT', 'FOOTPRINT'],
+      ['FINGER', 'PRINT', 'FINGERPRINT'],
+      ['EYE', 'BALL', 'EYEBALL'],
+      ['EAR', 'DRUM', 'EARDRUM'],
+      ['BACK', 'PACK', 'BACKPACK'],
+      ['BIRTH', 'DAY', 'BIRTHDAY'],
+      ['PLAY', 'GROUND', 'PLAYGROUND'],
+      ['SKY', 'SCRAPER', 'SKYSCRAPER'],
+      ['FIRE', 'PLACE', 'FIREPLACE'],
+      ['LIGHT', 'NING', 'LIGHTNING'],
+      ['SNOW', 'FLAKE', 'SNOWFLAKE'],
+      ['WIND', 'MILL', 'WINDMILL'],
+      ['GRASS', 'HOPPER', 'GRASSHOPPER'],
+      ['HONEY', 'COMB', 'HONEYCOMB'],
+      ['DRUM', 'STICK', 'DRUMSTICK'],
+      ['CANDLE', 'STICK', 'CANDLESTICK'],
+      ['TOOTH', 'PASTE', 'TOOTHPASTE'],
+      ['HAIR', 'CUT', 'HAIRCUT'],
+      ['SUN', 'GLASS', 'SUNGLASS'],
+      ['MOON', 'WALK', 'MOONWALK'],
+      ['STAR', 'BOARD', 'STARBOARD'],
+      ['TEA', 'SPOON', 'TEASPOON'],
+      ['WORK', 'SHOP', 'WORKSHOP'],
+      ['PLAY', 'HOUSE', 'PLAYHOUSE'],
+      ['DOOR', 'BELL', 'DOORBELL'],
+      ['KEY', 'CHAIN', 'KEYCHAIN'],
+      ['HAND', 'CUFF', 'HANDCUFF'],
+      ['BOOK', 'WORM', 'BOOKWORM'],
+    ],
+    decoys: ['ZEBRA', 'QUILT', 'JAZZ', 'VEX'],
+  },
+];
+
+/** Look a pair up by its two halves, in either order; null when they do not fuse. */
+export function findFusion(level, first, second) {
+  for (const pair of level.pairs) {
+    if ((pair[0] === first && pair[1] === second) || (pair[0] === second && pair[1] === first)) {
+      return pair;
+    }
+  }
+  return null;
+}

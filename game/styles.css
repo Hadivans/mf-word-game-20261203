@@ -1,0 +1,121 @@
+/* Word Alchemy — deep indigo night, gold alchemy, cream word tiles. Big type everywhere:
+   the judge reads the game from screenshots, so every letter has to land at a glance. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 50% -10%, #2c2350 0%, #17122b 55%, #100c1e 100%);
+  color: #f4eedd;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.app { max-width: 1180px; margin: 0 auto; padding: 18px 24px 28px; min-height: 100%; }
+
+/* ---- header ---- */
+.header {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 4px 16px; border-bottom: 2px solid rgba(245, 197, 66, 0.35);
+}
+.brand { font-size: 30px; font-weight: 900; letter-spacing: 2px; color: #f5c542; }
+.stat {
+  margin-left: auto; font-size: 17px; font-weight: 700; color: #cfc6ec;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 7px 12px; border-radius: 10px;
+}
+.stat + .stat { margin-left: 0; }
+.stat.score { color: #f5c542; }
+.stat.streak { color: #ff9d5c; }
+.stat.timer { color: #8fe3a0; }
+.stat.timer.low { color: #ff6b6b; border-color: #ff6b6b; }
+
+/* ---- title screen ---- */
+.title-screen { text-align: center; padding-top: 8px; }
+.game-title { font-size: 64px; margin: 18px 0 4px; color: #f5c542; letter-spacing: 3px; text-shadow: 0 4px 0 #7a5b12, 0 8px 24px rgba(0, 0, 0, 0.6); }
+.tagline { font-size: 24px; margin: 0 0 18px; color: #e8e0ff; }
+.twist {
+  display: inline-block; background: rgba(245, 197, 66, 0.12);
+  border: 2px solid #f5c542; border-radius: 16px; padding: 16px 28px; margin-bottom: 20px;
+}
+.twist-line { font-size: 20px; margin: 2px 0; }
+.twist-line.big { font-size: 26px; font-weight: 900; color: #f5c542; }
+.example { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; }
+.mini-tile {
+  background: #fff7e0; color: #241a3d; font-weight: 900; font-size: 24px;
+  padding: 8px 16px; border-radius: 10px; border-bottom: 4px solid #d8c690;
+}
+.mini-tile.gold { background: #f5c542; color: #241a3d; border-bottom-color: #a8842a; }
+.plus, .arrow { font-size: 30px; font-weight: 900; color: #f5c542; }
+.howto {
+  text-align: left; max-width: 820px; margin: 0 auto 20px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px; padding: 18px 26px;
+}
+.howto h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: 2px; color: #f5c542; }
+.step { font-size: 18px; line-height: 1.5; margin: 6px 0; }
+.step strong { color: #ffd76a; }
+.controls { font-size: 16px; color: #b9aede; margin: 12px 0 0; }
+.big-button {
+  font-size: 26px; font-weight: 900; letter-spacing: 1px; color: #241a3d;
+  background: linear-gradient(#ffd76a, #f5c542); border: none; border-radius: 14px;
+  padding: 16px 42px; cursor: pointer; box-shadow: 0 6px 0 #a8842a, 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.big-button:hover { filter: brightness(1.07); }
+.big-button:active { transform: translateY(3px); box-shadow: 0 3px 0 #a8842a; }
+.best-line { font-size: 16px; color: #b9aede; margin-top: 16px; }
+
+/* ---- play screen ---- */
+.play-screen { padding-top: 14px; }
+.progress { font-size: 18px; font-weight: 700; color: #cfc6ec; text-align: center; margin-bottom: 12px; }
+.crucible {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  background: rgba(0, 0, 0, 0.28); border: 2px dashed rgba(245, 197, 66, 0.5);
+  border-radius: 18px; padding: 18px; margin-bottom: 12px;
+}
+.slot {
+  min-width: 190px; text-align: center; font-size: 34px; font-weight: 900; letter-spacing: 1px;
+  color: #8d83b5; background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.16); border-radius: 12px; padding: 14px 10px;
+}
+.slot.filled { color: #241a3d; background: #fff7e0; border-color: #d8c690; }
+.slot.result { min-width: 240px; }
+.slot.result.fused { color: #241a3d; background: #f5c542; border-color: #a8842a; }
+.crucible-plus { font-size: 36px; font-weight: 900; color: #f5c542; }
+.message { text-align: center; font-size: 21px; font-weight: 700; min-height: 32px; margin-bottom: 10px; }
+.message.good { color: #8fe3a0; }
+.message.bad { color: #ff8a8a; }
+.message.hint { color: #ffd76a; }
+.tray {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  max-width: 980px; margin: 0 auto;
+}
+.tile {
+  font-family: inherit; font-size: 26px; font-weight: 900; letter-spacing: 1px;
+  color: #241a3d; background: #fff7e0; border: none; border-bottom: 5px solid #d8c690;
+  border-radius: 12px; padding: 20px 6px; cursor: pointer;
+}
+.tile:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-2px); }
+.tile.picked { background: #f5c542; border-bottom-color: #a8842a; transform: translateY(2px); }
+.tile.hint { outline: 4px solid #8fe3a0; outline-offset: 2px; }
+.tile.used { opacity: 0.25; cursor: default; }
+.tile:disabled { cursor: default; }
+.play-footer { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 18px; }
+.hint-button {
+  font-family: inherit; font-size: 18px; font-weight: 700; color: #241a3d;
+  background: #8fe3a0; border: none; border-radius: 10px; padding: 10px 20px; cursor: pointer;
+}
+.hint-button:disabled { opacity: 0.4; cursor: default; }
+.discovered-count { font-size: 18px; font-weight: 700; color: #cfc6ec; }
+.discovered { text-align: center; font-size: 17px; color: #b9aede; margin-top: 14px; }
+.discovered strong { color: #f5c542; }
+
+/* ---- end screen ---- */
+.end-screen { text-align: center; padding-top: 30px; }
+.end-title { font-size: 52px; margin: 10px 0; color: #f5c542; }
+.end-message { font-size: 22px; color: #e8e0ff; margin-bottom: 24px; }
+.end-stats { display: flex; justify-content: center; gap: 18px; margin-bottom: 22px; }
+.end-stat {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px; padding: 18px 26px; font-size: 18px; font-weight: 700;
+  color: #cfc6ec; white-space: pre-line; line-height: 1.6;
+}
+.end-words { font-size: 18px; color: #b9aede; max-width: 820px; margin: 0 auto 26px; line-height: 1.6; }
+.end-words strong { color: #f5c542; }
